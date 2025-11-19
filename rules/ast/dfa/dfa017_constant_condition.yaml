@@ -1,0 +1,33 @@
+id: DFA017
+name: Constant Condition
+category: dfa
+severity: low
+description: Detects conditions that are always true or false
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: ConstantConditionDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: "x = 1\nif x > 0:\n    print(\"always true\")"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA017
+metadata:
+  tags:
+  - dfa
+  - constant-condition

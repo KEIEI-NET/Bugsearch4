@@ -1,0 +1,33 @@
+id: SEM082
+name: Primitive Obsession
+category: semantic
+severity: low
+description: Detects primitive obsession
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: PrimitiveObsessionDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: "def set_date(day: int, month: int, year: int):  # should use Date\n    pass"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM082
+metadata:
+  tags:
+  - semantic
+  - primitive-obsession

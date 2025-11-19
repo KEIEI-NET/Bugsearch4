@@ -1,0 +1,34 @@
+id: SEM073
+name: Design Pattern Violation
+category: semantic
+severity: medium
+description: Detects violations of design patterns
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: DesignPatternViolationDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: "class Singleton:\n    def __init__(self):\n        pass  # missing singleton\
+    \ check"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM073
+metadata:
+  tags:
+  - semantic
+  - design-pattern-violation

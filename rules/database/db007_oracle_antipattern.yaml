@@ -1,0 +1,13 @@
+id: "DB007"
+name: "Oracle Database Anti-Pattern"
+description: "Detects Oracle-specific anti-patterns and performance issues"
+severity: "high"
+language:
+- java
+- python
+- javascript
+- csharp
+pattern: 'ROWNUM\s*>\s*\d+|DUAL|CONNECT\s+BY|HINT'
+message: "Oracle Database Anti-Pattern: Oracle-specific patterns detected that may indicate performance or maintainability issues"
+recommendation: "Use modern pagination with ROW_NUMBER() or OFFSET/FETCH, avoid unnecessary DUAL queries, optimize hierarchical queries with CONNECT BY, and use hints judiciously"
+enabled: true

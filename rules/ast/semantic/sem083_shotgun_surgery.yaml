@@ -1,0 +1,35 @@
+id: SEM083
+name: Shotgun Surgery
+category: semantic
+severity: medium
+description: Detects shotgun surgery smell
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: ShotgunSurgeryDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: '# changes require modifying many classes
+
+    pass'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM083
+metadata:
+  tags:
+  - semantic
+  - shotgun-surgery

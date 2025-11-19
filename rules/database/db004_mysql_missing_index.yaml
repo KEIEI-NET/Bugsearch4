@@ -1,0 +1,15 @@
+id: "DB004"
+name: "MySQL Query Without Index"
+description: "Queries without proper indexes cause full table scans and performance degradation"
+severity: "critical"
+language:
+- python
+- javascript
+- java
+- csharp
+- php
+- go
+pattern: 'WHERE\s+[a-zA-Z_][a-zA-Z0-9_]*\s*=|JOIN\s+\w+\s+ON\s+[a-zA-Z_][a-zA-Z0-9_]*\.'
+message: "MySQL Query Without Index: Queries without proper indexes cause full table scans and performance degradation"
+recommendation: "Create indexes on frequently queried columns: CREATE INDEX idx_column_name ON table_name(column_name); Use EXPLAIN to analyze query performance"
+enabled: true

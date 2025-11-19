@@ -1,0 +1,38 @@
+id: DFA009
+name: SQL Injection Risk
+category: dfa
+severity: critical
+description: Detects SQL injection vulnerabilities through data flow
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: SqlInjectionFlowDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'user_id = request.get("id")
+
+    sql = f"SELECT * FROM users WHERE id={user_id}"
+
+    cursor.execute(sql)'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA009
+metadata:
+  tags:
+  - dfa
+  - sql-injection-risk
+  cwe_id: CWE-89

@@ -1,0 +1,9 @@
+id: "PERF004"
+name: "Inefficient Algorithm"
+description: "Detects nested loops that may indicate O(n²) or worse algorithmic complexity"
+severity: "medium"
+language: ["python", "javascript", "java", "csharp"]
+pattern: 'for\s+\w+\s+in\s+.*?:\s*.*?for\s+\w+\s+in\s+.*?:|for\s*\([^)]+\)\s*\{[^}]*for\s*\([^)]+\)\s*\{|foreach\s*\([^)]+\)\s*\{[^}]*foreach\s*\([^)]+\)\s*\{'
+message: "Nested loop detected. This may result in O(n²) or worse time complexity and performance issues with large datasets."
+recommendation: "Consider using hash maps, sets, or more efficient algorithms. For common patterns: use dictionary lookups instead of nested loops, or consider sorting + two-pointer approach."
+enabled: true

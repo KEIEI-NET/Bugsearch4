@@ -1,0 +1,35 @@
+id: DFA065
+name: Value Range Analysis
+category: dfa
+severity: medium
+description: Tracks value ranges for overflow detection
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: ValueRangeAnalysisDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'x = 100
+
+    y = x * 1000000000'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA065
+metadata:
+  tags:
+  - dfa
+  - value-range-analysis

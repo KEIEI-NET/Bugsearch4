@@ -1,0 +1,10 @@
+id: PERF008
+name: Raw Pointer Usage (C++)
+description: スマートポインタを使用せず生ポインタを直接使用している
+severity: high
+language:
+  - cpp
+pattern: \bnew\s+\w+.*(?!unique_ptr|shared_ptr|weak_ptr)
+message: "Raw Pointer Usage: スマートポインタの代わりに生ポインタを使用しています"
+recommendation: "std::unique_ptr, std::shared_ptr, std::weak_ptr を使用してメモリ管理を自動化してください"
+enabled: true

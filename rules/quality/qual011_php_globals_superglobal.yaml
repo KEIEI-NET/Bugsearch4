@@ -1,0 +1,10 @@
+id: QUAL011
+name: PHP Globals/Superglobal Usage
+description: PHP $GLOBALS配列やglobalキーワードの使用を検出
+severity: medium
+language:
+  - php
+pattern: (\$GLOBALS\[|^\s*global\s+\$)
+message: "PHP Globals Usage: $GLOBALSやglobalキーワードの使用は、コードの結合度を高め、保守性を低下させます"
+recommendation: "依存性注入、クラスプロパティ、または関数の引数を使用してください"
+enabled: true

@@ -1,0 +1,9 @@
+id: "PERF005"
+name: "Large Data Processing"
+description: "Detects operations that load entire files or datasets into memory"
+severity: "medium"
+language: ["python", "javascript"]
+pattern: '\.read\(\)|\.readlines\(\)|\.readAll\(\)|fs\.readFileSync\s*\(|JSON\.parse\(.*?\.read\(\)|\.load\(\)(?!.*stream)|pd\.read_csv\((?!.*chunksize)'
+message: "Large data is being loaded entirely into memory. This can cause memory issues with large files or datasets."
+recommendation: "Use streaming or chunked reading for large files. Python: use readline() or iterate over file object. For CSV: use chunksize parameter. JavaScript: use streams or readline interface."
+enabled: true

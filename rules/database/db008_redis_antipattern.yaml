@@ -1,0 +1,15 @@
+id: "DB008"
+name: "Redis Best Practice Violation"
+description: "Detects Redis usage patterns that violate best practices"
+severity: "medium"
+language:
+- python
+- javascript
+- java
+- csharp
+- php
+- go
+pattern: '\.keys\s*\(|KEYS\s+\*|\.scan\s*\(0,|\.get\s*\([^)]+\)\s*\.get\s*\('
+message: "Redis Best Practice Violation: Detected usage patterns that may cause performance issues or blocking operations"
+recommendation: "Avoid KEYS command in production (use SCAN instead), implement proper cursor-based scanning, and batch GET operations with MGET"
+enabled: true

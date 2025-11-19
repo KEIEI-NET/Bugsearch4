@@ -1,0 +1,33 @@
+id: DFA015
+name: Variable Shadowing
+category: dfa
+severity: low
+description: Detects variable shadowing in nested scopes
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: VariableShadowingDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: "x = 1\ndef foo():\n    x = 2\n    print(x)"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA015
+metadata:
+  tags:
+  - dfa
+  - variable-shadowing

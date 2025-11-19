@@ -1,0 +1,9 @@
+id: "SEC006"
+name: "Insecure Deserialization"
+description: "Detects insecure deserialization using pickle.loads or yaml.load without SafeLoader"
+severity: "critical"
+language: ["python"]
+pattern: 'pickle\.loads?\s*\(|yaml\.load\s*\([^,)]*\)|yaml\.unsafe_load\s*\('
+message: "Insecure deserialization can allow arbitrary code execution"
+recommendation: "Use json.loads() instead, or if pickle is necessary, validate input source. For YAML, use yaml.safe_load() instead of yaml.load()"
+enabled: true

@@ -1,0 +1,9 @@
+id: "QUAL004"
+name: "Naming Convention Violation"
+description: "Detects violations of naming conventions (snake_case for Python, camelCase for JavaScript)"
+severity: "low"
+language: ["python", "javascript"]
+pattern: 'def\s+[a-z]+[A-Z][a-zA-Z]*\s*\(|class\s+[a-z][a-z_]*\s*[:\(]|function\s+[a-z]+_[a-z_]+\s*\(|const\s+[a-z]+_[a-z_]+\s*=|let\s+[a-z]+_[a-z_]+\s*=|var\s+[a-z]+_[a-z_]+\s*='
+message: "Naming convention violation detected. Inconsistent naming makes code harder to read and maintain."
+recommendation: "Python: Use snake_case for functions/variables, PascalCase for classes. JavaScript: Use camelCase for functions/variables, PascalCase for classes/components."
+enabled: true

@@ -1,0 +1,14 @@
+id: SEC018
+name: JavaScript/TypeScript Float Arithmetic for Money
+description: 金額に対する浮動小数点演算による精度低下
+severity: critical
+language:
+  - javascript
+  - typescript
+pattern: '(price|amount|total|cost|balance|fee|tax|discount|payment|salary|revenue|profit)\s*[\+\-\*\/]=?\s*(\d+\.\d+|\d*\.?\d+)'
+message: 'Float Arithmetic for Money: 浮動小数点演算により金額計算で精度が失われます。'
+recommendation: |
+  - Decimal.jsなどの任意精度演算ライブラリを使用
+  - 整数演算（セント単位）に変換してから計算
+  - toFixed()は表示用のみで、計算には使用しない
+enabled: true

@@ -1,0 +1,15 @@
+id: "DB011"
+name: "Elasticsearch Optimization Issue"
+description: "Detects Elasticsearch usage patterns that should be optimized"
+severity: "high"
+language:
+- python
+- javascript
+- java
+- csharp
+- go
+- php
+pattern: 'from["\s:]+\d{4,}|size["\s:]+\d{4,}|wildcard.*\*.*\*|script.*painless'
+message: "Elasticsearch Optimization Issue: Detected patterns that may cause performance degradation in Elasticsearch"
+recommendation: "Use search_after for deep pagination instead of large from/size, optimize wildcard queries, and minimize script usage for better performance"
+enabled: true

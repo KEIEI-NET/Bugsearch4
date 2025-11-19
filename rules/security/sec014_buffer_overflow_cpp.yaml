@@ -1,0 +1,11 @@
+id: SEC014
+name: Buffer Overflow Risk (C/C++)
+description: バッファオーバーフローのリスクがある危険な関数の使用
+severity: critical
+language:
+  - c
+  - cpp
+pattern: (strcpy|strcat|gets|sprintf|vsprintf)\s*\(
+message: "Buffer Overflow Risk: strcpy, strcat, gets などの危険な関数の使用を検出しました"
+recommendation: "strcpy_s, strcat_s, fgets, snprintf などの安全な関数を使用してください"
+enabled: true

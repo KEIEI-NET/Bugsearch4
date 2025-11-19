@@ -1,0 +1,15 @@
+id: DB002
+name: SELECT * Anti-Pattern
+description: SELECT * の使用によるパフォーマンス低下とメモリ浪費
+severity: high
+language:
+- csharp
+- java
+- php
+- javascript
+- python
+- go
+pattern: \.FromSqlRaw\s*\(\s*"SELECT\s+\*
+message: 'SELECT * Anti-Pattern: SELECT * の使用によるパフォーマンス低下とメモリ浪費'
+recommendation: '必要なカラムのみを明示的に指定: SELECT col1, col2, col3 FROM table ORM使用時は射影機能を利用'
+enabled: true

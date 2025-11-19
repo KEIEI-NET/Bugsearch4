@@ -1,0 +1,34 @@
+id: SEM012
+name: Abstract Method Not Implemented
+category: semantic
+severity: high
+description: Detects unimplemented abstract methods
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: AbstractNotImplementedDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: "class Concrete(Abstract):\n    @abstractmethod\n    def method(self):\n \
+    \       pass  # not implemented"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM012
+metadata:
+  tags:
+  - semantic
+  - abstract-method-not-implemented

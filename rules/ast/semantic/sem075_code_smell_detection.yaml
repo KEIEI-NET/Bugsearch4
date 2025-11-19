@@ -1,0 +1,33 @@
+id: SEM075
+name: Code Smell Detection
+category: semantic
+severity: low
+description: Detects common code smells
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: CodeSmellDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: "def foo(a, b, c, d, e, f, g):  # too many params\n    pass"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM075
+metadata:
+  tags:
+  - semantic
+  - code-smell-detection

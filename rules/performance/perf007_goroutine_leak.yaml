@@ -1,0 +1,10 @@
+id: PERF007
+name: Goroutine Leak
+description: 'Goroutineリークの可能性: 終了しないgoroutineによるメモリリークとリソース枯渇'
+severity: critical
+language:
+- go
+pattern: go\s+func\s*\([^)]*\)\s*\{[^}]*for\s*\{[^}]*\}[^}]*\}(?!.*context\.Done|.*select.*case.*<-)
+message: 'Goroutine Leak: Goroutineリークの可能性: 終了しないgoroutineによるメモリリークとリソース枯渇'
+recommendation: context.Contextでgoroutineのライフサイクルを管理 select文でcontext.Done()を監視
+enabled: true

@@ -1,0 +1,11 @@
+id: SEC054
+name: "C++ Format String Vulnerability"
+description: "printf系関数でのフォーマット文字列脆弱性"
+severity: critical
+language:
+  - cpp
+  - c
+pattern: "(printf|sprintf|fprintf)\\s*\\(\\s*\\w+\\s*\\)(?!.*\"%|.*\"[^\"]*%)"
+message: "Security: フォーマット文字列脆弱性の可能性があります"
+recommendation: "printf(\"%s\", str)のように必ずフォーマット指定子を使用してください"
+enabled: true

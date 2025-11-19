@@ -1,0 +1,33 @@
+id: CFG047
+name: Cyclomatic Complexity
+category: cfg
+severity: medium
+description: Detects high cyclomatic complexity
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: CyclomaticComplexityDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "def foo(a, b, c, d, e):\n    if a or b or c or d or e:\n        pass"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG047
+metadata:
+  tags:
+  - cfg
+  - cyclomatic-complexity

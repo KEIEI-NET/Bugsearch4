@@ -1,0 +1,14 @@
+id: SEC019
+name: JavaScript/TypeScript parseFloat for Money
+description: parseFloatを使用した金額のパースによる精度問題
+severity: warning
+language:
+  - javascript
+  - typescript
+pattern: 'parseFloat\s*\([^)]*?(price|amount|total|cost|balance|fee|tax|discount|payment|salary|revenue|profit)'
+message: 'parseFloat for Money: parseFloatは浮動小数点数を返すため、金額計算に不適切です。'
+recommendation: |
+  - Decimal.jsのDecimal(string)コンストラクタを使用
+  - 整数パース後にセント単位として扱う
+  - 文字列のまま計算ライブラリに渡す
+enabled: true

@@ -1,0 +1,33 @@
+id: SEM074
+name: SOLID Principle Violation
+category: semantic
+severity: medium
+description: Detects SOLID principle violations
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: SolidViolationDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: "class God:\n    def do_everything(self):  # SRP violation\n        pass"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM074
+metadata:
+  tags:
+  - semantic
+  - solid-principle-violation

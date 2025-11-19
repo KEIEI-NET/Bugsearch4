@@ -1,0 +1,34 @@
+id: CFG003
+name: Infinite Loop Detection
+category: cfg
+severity: high
+description: Detects infinite loops without exit conditions
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: InfiniteLoopDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "while True:\n    print(\"infinite\")"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG003
+metadata:
+  tags:
+  - cfg
+  - infinite-loop-detection
+  cwe_id: CWE-835

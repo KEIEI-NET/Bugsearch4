@@ -1,0 +1,9 @@
+id: "PERF001"
+name: "N+1 Query Problem"
+description: "Detects potential N+1 query problems where database queries are executed inside loops"
+severity: "high"
+language: ["python", "javascript"]
+pattern: 'for\s+\w+\s+in\s+.*?:\s*.*?(execute|query|find|findOne|findMany|select|get)\s*\(|while\s+.*?:\s*.*?(execute|query|find|findOne|findMany|select|get)\s*\(|\bfor\s*\(\s*.*?\s*;\s*.*?\s*;\s*.*?\)\s*\{[^}]*(execute|query|find|findOne|findMany|select|get)\s*\('
+message: "Database query detected inside a loop. This can cause N+1 query problems and severe performance degradation."
+recommendation: "Use batch queries or eager loading to fetch all required data in a single query. For SQL: Use JOIN or WHERE IN. For ORMs: Use prefetch_related() or include options."
+enabled: true

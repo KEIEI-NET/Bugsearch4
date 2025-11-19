@@ -1,0 +1,15 @@
+id: SOLID001
+name: Large Class (God Class)
+description: '単一責任原則（SRP）違反: 500行以上の巨大クラスは複数の責務を持つ可能性が高い'
+severity: medium
+language:
+- csharp
+- java
+- php
+- javascript
+- python
+- go
+pattern: class\s+\w+[^{]*\{(?:[^{}]|\{[^{}]*\}){500,}\}
+message: 'Large Class (God Class): 単一責任原則（SRP）違反: 500行以上の巨大クラスは複数の責務を持つ可能性が高い'
+recommendation: 'クラスを責務ごとに分割 Extract Class リファクタリング: 関連するメソッドとフィールドを新しいクラスに抽出'
+enabled: true

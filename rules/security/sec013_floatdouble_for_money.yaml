@@ -1,0 +1,16 @@
+id: SEC013
+name: Float/Double for Money
+description: 金額計算にfloat/double型を使用することによる丸め誤差と財務データ不整合
+severity: critical
+language:
+- csharp
+- java
+- php
+- javascript
+- python
+- go
+pattern: (public|private|protected)?\s+(float|double)\s+(price|amount|total|cost|balance|fee|tax|discount|payment|salary|revenue|profit)\b
+message: 'Float/Double for Money: 金額計算にfloat/double型を使用することによる丸め誤差と財務データ不整合'
+recommendation: 'decimal型を使用: decimal price = 19.99m; BigDecimalを使用: BigDecimal price
+  = new BigDecimal(''19.99'');'
+enabled: true

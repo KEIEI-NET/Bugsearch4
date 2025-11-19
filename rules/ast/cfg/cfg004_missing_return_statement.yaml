@@ -1,0 +1,34 @@
+id: CFG004
+name: Missing Return Statement
+category: cfg
+severity: medium
+description: Detects functions missing return statements
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: MissingReturnDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "def get_value():\n    x = 1\n    # missing return"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG004
+metadata:
+  tags:
+  - cfg
+  - missing-return-statement
+  cwe_id: CWE-394

@@ -1,0 +1,10 @@
+id: QUAL007
+name: Naming Convention Violation (Swift)
+description: Swift命名規則違反（クラス/構造体はUpperCamelCase、変数/関数はlowerCamelCase）
+severity: low
+language:
+  - swift
+pattern: (class|struct|enum)\s+[a-z]|func\s+[A-Z]|var\s+[A-Z]|let\s+[A-Z]
+message: "Naming Convention Violation: Swift命名規則に従っていません"
+recommendation: "クラス/構造体/列挙型はUpperCamelCase、変数/関数/定数はlowerCamelCaseを使用してください"
+enabled: true

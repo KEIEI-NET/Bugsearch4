@@ -1,0 +1,9 @@
+id: "SEC010"
+name: "Missing Authentication"
+description: "Detects Flask/FastAPI routes without authentication decorators"
+severity: "high"
+language: ["python"]
+pattern: '@(app|router)\.(route|get|post|put|delete|patch)\s*\([^)]*\)(?!\s*\n\s*@(login_required|requires_auth|authenticated|auth_required|require_auth|jwt_required))'
+message: "API endpoint defined without authentication decorator may be publicly accessible"
+recommendation: "Add authentication decorator (e.g., @login_required, @jwt_required, @requires_auth) to protect sensitive endpoints"
+enabled: true

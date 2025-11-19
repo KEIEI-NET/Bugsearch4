@@ -1,0 +1,36 @@
+id: DFA003
+name: Use After Free
+category: dfa
+severity: critical
+description: Detects use of freed memory
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: UseAfterFreeDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'free(ptr);
+
+    *ptr = 1;'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA003
+metadata:
+  tags:
+  - dfa
+  - use-after-free
+  cwe_id: CWE-416

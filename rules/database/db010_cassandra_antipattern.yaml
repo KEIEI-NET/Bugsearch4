@@ -1,0 +1,14 @@
+id: "DB010"
+name: "Cassandra Anti-Pattern"
+description: "Detects Cassandra usage patterns that violate best practices"
+severity: "high"
+language:
+- python
+- javascript
+- java
+- csharp
+- go
+pattern: 'ALLOW\s+FILTERING|SELECT\s+\*\s+FROM|IN\s*\([^)]{100,}\)|DELETE\s+FROM.*WHERE'
+message: "Cassandra Anti-Pattern: Detected query patterns that may cause performance issues in Cassandra"
+recommendation: "Avoid ALLOW FILTERING (design better partition keys), limit SELECT * usage, avoid large IN clauses, and be cautious with DELETE operations"
+enabled: true

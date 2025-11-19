@@ -1,0 +1,10 @@
+id: QUAL009
+name: Python Global Keyword Usage
+description: Python global キーワードの使用を検出
+severity: medium
+language:
+  - python
+pattern: ^\s*global\s+\w+
+message: "Python Global Keyword: global キーワードの使用は、関数の副作用を増やし、テストを困難にします"
+recommendation: "クラスのインスタンス変数、引数の受け渡し、または戻り値を使用してください"
+enabled: true

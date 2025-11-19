@@ -1,0 +1,9 @@
+id: "SEC008"
+name: "Command Injection"
+description: "Detects command injection vulnerabilities from using shell=True with subprocess"
+severity: "critical"
+language: ["python"]
+pattern: '(subprocess\.(run|call|Popen|check_output|check_call))\s*\([^)]*shell\s*=\s*True'
+message: "Using shell=True with subprocess can lead to command injection if input is not properly sanitized"
+recommendation: "Avoid shell=True. Pass command as a list instead. Example: subprocess.run(['ls', '-l']) instead of subprocess.run('ls -l', shell=True)"
+enabled: true

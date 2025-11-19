@@ -1,0 +1,33 @@
+id: SEM078
+name: God Class
+category: semantic
+severity: medium
+description: Detects god classes with too many responsibilities
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: GodClassDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: "class GodClass:\n    # 50+ methods\n    pass"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM078
+metadata:
+  tags:
+  - semantic
+  - god-class

@@ -1,0 +1,33 @@
+id: SEM084
+name: Divergent Change
+category: semantic
+severity: medium
+description: Detects divergent change smell
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: DivergentChangeDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: "class MultiPurpose:\n    # changes for different reasons\n    pass"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM084
+metadata:
+  tags:
+  - semantic
+  - divergent-change

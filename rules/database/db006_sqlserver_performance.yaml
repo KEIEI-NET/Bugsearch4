@@ -1,0 +1,13 @@
+id: "DB006"
+name: "SQL Server Performance Issue"
+description: "Detects SQL Server specific performance issues"
+severity: "high"
+language:
+- csharp
+- java
+- python
+- javascript
+pattern: 'SELECT\s+TOP\s+\d{4,}|NOLOCK|sp_executesql|CURSOR'
+message: "SQL Server Performance Issue: Detected patterns that may cause performance problems in SQL Server"
+recommendation: "Avoid SELECT TOP with large numbers, review NOLOCK usage for consistency requirements, optimize dynamic SQL, and consider alternatives to cursors"
+enabled: true

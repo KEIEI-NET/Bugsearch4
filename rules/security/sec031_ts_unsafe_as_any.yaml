@@ -1,0 +1,10 @@
+id: SEC031
+name: "TypeScript Unsafe 'as any' Assertion"
+description: "'as any'による危険な型アサーションが検出された"
+severity: high
+language:
+  - typescript
+pattern: "as\\s+any\\b"
+message: "Security: 'as any'アサーションが検出されました。型チェックを完全に無効化します"
+recommendation: "型アサーションを避け、適切な型定義を使用してください"
+enabled: true

@@ -1,0 +1,34 @@
+id: DFA011
+name: Path Traversal Risk
+category: dfa
+severity: high
+description: Detects path traversal vulnerabilities
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: PathTraversalFlowDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: "filename = request.get(\"file\")\nwith open(filename) as f:\n    data = f.read()"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA011
+metadata:
+  tags:
+  - dfa
+  - path-traversal-risk
+  cwe_id: CWE-22

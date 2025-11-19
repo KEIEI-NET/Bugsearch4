@@ -1,0 +1,35 @@
+id: DFA062
+name: Resource State
+category: dfa
+severity: medium
+description: Tracks resource state transitions
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: ResourceStateDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'lock.acquire()
+
+    lock.acquire()  # double acquire'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA062
+metadata:
+  tags:
+  - dfa
+  - resource-state

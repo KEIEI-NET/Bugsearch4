@@ -1,0 +1,9 @@
+id: "SEC007"
+name: "Path Traversal"
+description: "Detects potential path traversal vulnerabilities when constructing file paths with user input"
+severity: "high"
+language: ["python", "javascript", "typescript"]
+pattern: '(open|read|write|readFile|writeFile|readFileSync|writeFileSync)\s*\([^)]*\+\s*\w+|os\.path\.join\([^)]*\+|path\.join\([^)]*\+'
+message: "Constructing file paths with user input can lead to path traversal attacks"
+recommendation: "Validate and sanitize user input, use os.path.abspath() and check if result is within allowed directory, or use a whitelist approach"
+enabled: true

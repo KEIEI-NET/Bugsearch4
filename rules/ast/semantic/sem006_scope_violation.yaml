@@ -1,0 +1,33 @@
+id: SEM006
+name: Scope Violation
+category: semantic
+severity: high
+description: Detects variable access outside scope
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: ScopeViolationDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: "def foo():\n    x = 1\nprint(x)  # out of scope"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM006
+metadata:
+  tags:
+  - semantic
+  - scope-violation

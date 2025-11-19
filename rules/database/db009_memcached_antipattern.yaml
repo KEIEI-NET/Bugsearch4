@@ -1,0 +1,15 @@
+id: "DB009"
+name: "Memcached Optimization Issue"
+description: "Detects Memcached usage patterns that should be optimized"
+severity: "medium"
+language:
+- python
+- javascript
+- java
+- csharp
+- php
+- go
+pattern: '\.get\s*\([^)]+\)\s*\.get\s*\(|\.set\s*\([^,]+,\s*[^,]+,\s*0\)|cache\.\w+\([^)]{200,}\)'
+message: "Memcached Optimization Issue: Detected patterns that may not be using Memcached efficiently"
+recommendation: "Batch GET operations with get_multi, set appropriate expiration times (avoid 0 for infinite), and keep cache keys and values reasonably sized"
+enabled: true

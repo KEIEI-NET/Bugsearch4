@@ -1,0 +1,9 @@
+id: "QUAL003"
+name: "Dead Code"
+description: "Detects unreachable code after return, break, or continue statements"
+severity: "low"
+language: ["python", "javascript"]
+pattern: '(?:return[^\n]*\n\s+(?!def|class|#|//|\*|$)[a-zA-Z_]\w*|(?:break|continue)\s*;?\s*\n\s+(?!case|default|}|#|//|\*|$)[a-zA-Z_]\w*)'
+message: "Unreachable code detected after return/break/continue statement. This code will never execute."
+recommendation: "Remove the unreachable code or restructure the logic. If the code is needed, move it before the return/break/continue statement."
+enabled: true

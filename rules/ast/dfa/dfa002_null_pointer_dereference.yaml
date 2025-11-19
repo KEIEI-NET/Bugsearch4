@@ -1,0 +1,36 @@
+id: DFA002
+name: NULL Pointer Dereference
+category: dfa
+severity: critical
+description: Detects potential NULL pointer dereferences
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: NullPointerDereferenceDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'ptr = NULL;
+
+    *ptr = 1;'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA002
+metadata:
+  tags:
+  - dfa
+  - null-pointer-dereference
+  cwe_id: CWE-476

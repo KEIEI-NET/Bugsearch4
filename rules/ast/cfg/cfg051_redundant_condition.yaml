@@ -1,0 +1,33 @@
+id: CFG051
+name: Redundant Condition
+category: cfg
+severity: low
+description: Detects redundant conditional checks
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: RedundantConditionDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "if x > 0:\n    if x > 0:\n        pass"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG051
+metadata:
+  tags:
+  - cfg
+  - redundant-condition

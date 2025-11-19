@@ -1,0 +1,38 @@
+id: CFG005
+name: Resource Leak Detection
+category: cfg
+severity: high
+description: Detects resources that are not properly closed
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: ResourceLeakDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: 'f = open("file.txt")
+
+    data = f.read()
+
+    # f not closed'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG005
+metadata:
+  tags:
+  - cfg
+  - resource-leak-detection
+  cwe_id: CWE-772

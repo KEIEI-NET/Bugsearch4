@@ -1,0 +1,15 @@
+id: SEC017
+name: JavaScript/TypeScript Number Type for Money
+description: TypeScriptのnumber型（内部的にIEEE 754 double）を金額計算に使用することによる丸め誤差
+severity: critical
+language:
+  - javascript
+  - typescript
+pattern: '(const|let|var)\s+(price|amount|total|cost|balance|fee|tax|discount|payment|salary|revenue|profit|subtotal|grandTotal|netAmount)\s*(:|=)\s*(number|0\.0|\d+\.\d+)|:\s*number\s*=\s*\d+\.\d+.*(price|amount|total|cost|balance|fee|tax|discount|payment)'
+message: 'Number Type for Money: JavaScriptのnumber型は浮動小数点数のため、金額計算で丸め誤差が発生します。'
+recommendation: |
+  - decimal.jsライブラリを使用: const price = new Decimal('19.99');
+  - big.jsライブラリを使用: const amount = new Big('100.00');
+  - 整数（セント単位）で計算: const priceInCents = 1999; // $19.99
+  - bignumber.jsライブラリを使用
+enabled: true

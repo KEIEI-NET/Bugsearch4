@@ -1,0 +1,10 @@
+id: DEBUG019
+name: "TypeScript @ts-nocheck Usage"
+description: "@ts-nocheckコメントが使用されている"
+severity: high
+language:
+  - typescript
+pattern: "//\\s*@ts-nocheck"
+message: "Debug Statement: @ts-nocheckが検出されました。ファイル全体の型チェックを無効化しています"
+recommendation: "型チェックは無効化せず、適切に型定義を修正してください"
+enabled: true

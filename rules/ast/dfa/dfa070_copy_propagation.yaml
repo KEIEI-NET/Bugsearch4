@@ -1,0 +1,35 @@
+id: DFA070
+name: Copy Propagation
+category: dfa
+severity: low
+description: Tracks copy operations
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: CopyPropagationDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'x = y
+
+    z = x  # z = y'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA070
+metadata:
+  tags:
+  - dfa
+  - copy-propagation

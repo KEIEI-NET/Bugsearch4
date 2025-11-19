@@ -1,0 +1,118 @@
+rules:
+  - id: "PY001"
+    name: "Bare except clause"
+    description: "Catches all exceptions including system exits"
+    severity: "high"
+    language: "python"
+    pattern: "except\\s*:"
+    message: "Bare except clause catches all exceptions including SystemExit and KeyboardInterrupt"
+    suggestion: "Use 'except Exception:' or specify the exception type"
+    confidence: 0.95
+    category: "quality"
+
+  - id: "PY002"
+    name: "Use of eval()"
+    description: "Dangerous use of eval() function"
+    severity: "critical"
+    language: "python"
+    pattern: "\\beval\\s*\\("
+    message: "Use of eval() can execute arbitrary code and is a security risk"
+    suggestion: "Use ast.literal_eval() for safe evaluation or find an alternative approach"
+    confidence: 1.0
+    category: "security"
+
+  - id: "PY003"
+    name: "Mutable default argument"
+    description: "Mutable object as default argument"
+    severity: "medium"
+    language: "python"
+    pattern: "def\\s+\\w+\\s*\\([^)]*=\\s*(\\[\\s*\\]|\\{\\s*\\})"
+    message: "Mutable default arguments can lead to unexpected behavior"
+    suggestion: "Use None as default and initialize inside function"
+    confidence: 0.90
+    category: "debug"
+
+  - id: "PY004"
+    name: "SQL injection risk"
+    description: "Potential SQL injection vulnerability"
+    severity: "critical"
+    language: "python"
+    pattern: "(execute|executemany)\\s*\\([^)]*[+%]\\s*['\"]"
+    message: "String concatenation in SQL queries can lead to SQL injection"
+    suggestion: "Use parameterized queries with placeholders"
+    confidence: 0.85
+    category: "security"
+
+  - id: "JS001"
+    name: "Use of var"
+    description: "Use of var instead of let/const"
+    severity: "low"
+    language: 
+      - "javascript"
+      - "typescript"
+    pattern: "\\bvar\\s+\\w+"
+    message: "'var' has function scope and can lead to unexpected behavior"
+    suggestion: "Use 'let' or 'const' instead"
+    confidence: 0.95
+    category: "quality"
+
+  - id: "JS002"
+    name: "Use of eval()"
+    description: "Dangerous use of eval() function"
+    severity: "critical"
+    language: 
+      - "javascript"
+      - "typescript"
+    pattern: "\\beval\\s*\\("
+    message: "Use of eval() can execute arbitrary code and is a security risk"
+    suggestion: "Find an alternative approach without eval()"
+    confidence: 1.0
+    category: "security"
+
+  - id: "JS003"
+    name: "== instead of ==="
+    description: "Use of loose equality operator"
+    severity: "medium"
+    language: 
+      - "javascript"
+      - "typescript"
+    pattern: "[^=!<>]==[^=]"
+    message: "Use of '==' can lead to type coercion bugs"
+    suggestion: "Use '===' for strict equality comparison"
+    confidence: 0.90
+    category: "debug"
+
+  - id: "JS004"
+    name: "Console.log in production"
+    description: "Console statements left in code"
+    severity: "info"
+    language: 
+      - "javascript"
+      - "typescript"
+    pattern: "\\bconsole\\.(log|debug|info|warn|error)\\s*\\("
+    message: "Console statements should be removed in production code"
+    suggestion: "Remove console statements or use a proper logging library"
+    confidence: 0.80
+    category: "quality"
+
+  - id: "GEN001"
+    name: "TODO comment"
+    description: "TODO comment found"
+    severity: "info"
+    language: "*"
+    pattern: "(//|#)\\s*TODO[:\\s]"
+    message: "TODO comment indicates incomplete implementation"
+    suggestion: "Complete the implementation or create a tracking issue"
+    confidence: 1.0
+    category: "docs"
+
+  - id: "GEN002"
+    name: "FIXME comment"
+    description: "FIXME comment found"
+    severity: "low"
+    language: "*"
+    pattern: "(//|#)\\s*FIXME[:\\s]"
+    message: "FIXME comment indicates a known issue"
+    suggestion: "Fix the issue or create a tracking ticket"
+    confidence: 1.0
+    category: "docs"

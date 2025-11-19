@@ -1,0 +1,9 @@
+id: "QUAL005"
+name: "Missing Documentation"
+description: "Detects functions without docstrings or JSDoc comments"
+severity: "low"
+language: ["python", "javascript"]
+pattern: 'def\s+[a-zA-Z_]\w*\s*\([^)]*\)\s*:\s*(?![\s\n]*(?:"""|''''''))|(?<!\*\/)\n\s*function\s+[a-zA-Z_]\w*\s*\([^)]*\)\s*\{'
+message: "Function missing documentation. Undocumented functions are harder to understand and use correctly."
+recommendation: "Add docstrings (Python) or JSDoc comments (JavaScript) to describe function purpose, parameters, return values, and potential exceptions."
+enabled: true

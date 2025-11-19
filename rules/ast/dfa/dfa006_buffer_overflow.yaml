@@ -1,0 +1,36 @@
+id: DFA006
+name: Buffer Overflow
+category: dfa
+severity: critical
+description: Detects potential buffer overflows
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: BufferOverflowDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'char buf[10];
+
+    strcpy(buf, long_string);'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA006
+metadata:
+  tags:
+  - dfa
+  - buffer-overflow
+  cwe_id: CWE-120

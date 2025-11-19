@@ -1,0 +1,37 @@
+id: DFA060
+name: Type State Analysis
+category: dfa
+severity: medium
+description: Tracks object state through lifecycle
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: TypeStateAnalysisDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'f = open("file")
+
+    f.close()
+
+    f.read()  # after close'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA060
+metadata:
+  tags:
+  - dfa
+  - type-state-analysis

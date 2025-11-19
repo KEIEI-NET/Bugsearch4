@@ -1,0 +1,10 @@
+id: PERF009
+name: Retain Cycle Risk (Swift)
+description: クロージャ内でselfを強参照することによる循環参照のリスク
+severity: high
+language:
+  - swift
+pattern: \{\s*\n?\s*self\.|closure[\s\S]*self\.
+message: "Retain Cycle Risk: クロージャ内でselfを強参照すると循環参照によるメモリリークが発生します"
+recommendation: "[weak self] または [unowned self] を使用してキャプチャリストを定義してください"
+enabled: true

@@ -1,0 +1,34 @@
+id: CFG006
+name: Unhandled Exception Path
+category: cfg
+severity: medium
+description: Detects exception paths without handlers
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: UnhandledExceptionDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "def foo():\n    raise ValueError()\n    # no try/except"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG006
+metadata:
+  tags:
+  - cfg
+  - unhandled-exception-path
+  cwe_id: CWE-248

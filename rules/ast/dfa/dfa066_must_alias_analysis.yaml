@@ -1,0 +1,37 @@
+id: DFA066
+name: Must Alias Analysis
+category: dfa
+severity: low
+description: Determines must-alias relationships
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: MustAliasAnalysisDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'p = &x
+
+    q = &x
+
+    # p and q must alias'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA066
+metadata:
+  tags:
+  - dfa
+  - must-alias-analysis

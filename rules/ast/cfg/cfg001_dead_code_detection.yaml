@@ -1,0 +1,34 @@
+id: CFG001
+name: Dead Code Detection
+category: cfg
+severity: medium
+description: Detects unreachable code after return, break, or continue statements
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: DeadCodeDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "def foo():\n    return 1\n    print(\"unreachable\")"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG001
+metadata:
+  tags:
+  - cfg
+  - dead-code-detection
+  cwe_id: CWE-561

@@ -1,0 +1,16 @@
+id: DB001
+name: N+1 Query Problem
+description: ループ内でのデータベースクエリ実行によるパフォーマンス問題
+severity: critical
+language:
+- csharp
+- java
+- php
+- javascript
+- python
+- go
+- delphi
+pattern: foreach\s*\([^)]+\)\s*\{[^}]*\.Where\(
+message: 'N+1 Query Problem: ループ内でのデータベースクエリ実行によるパフォーマンス問題'
+recommendation: ループ外で一括取得してからメモリ内で処理 JOIN句を使用して一度のクエリで取得
+enabled: true

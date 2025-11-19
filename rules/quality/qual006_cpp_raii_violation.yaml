@@ -1,0 +1,10 @@
+id: QUAL006
+name: RAII Violation (C++)
+description: RAII原則に違反したリソース管理
+severity: medium
+language:
+  - cpp
+pattern: (fopen|malloc|new)\s*\([^)]*\).*(?!unique_ptr|shared_ptr|ifstream|ofstream|fstream|RAII)
+message: "RAII Violation: リソース管理がRAII原則に従っていません"
+recommendation: "スマートポインタやRAIIクラス（std::ifstream等）を使用してリソースを自動管理してください"
+enabled: true

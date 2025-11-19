@@ -1,0 +1,10 @@
+id: DEBUG018
+name: "TypeScript @ts-ignore Usage"
+description: "@ts-ignoreコメントが使用されている"
+severity: medium
+language:
+  - typescript
+pattern: "//\\s*@ts-ignore"
+message: "Debug Statement: @ts-ignoreが検出されました。型エラーを隠蔽せずに修正してください"
+recommendation: "型エラーは@ts-ignoreで隠蔽せず、適切に型定義を修正してください"
+enabled: true

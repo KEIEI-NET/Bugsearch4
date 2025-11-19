@@ -1,0 +1,9 @@
+id: QUAL008
+name: Global Variable Usage
+description: グローバル変数の使用を検出（全言語共通）
+severity: medium
+language: "*"
+pattern: ^\s*(global\s+\w+|extern\s+\w+|public\s+static\s+\w+.*=|var\s+\w+\s*=.*//\s*global|\$GLOBALS\[)
+message: "Global Variable Usage: グローバル変数の使用は保守性とテストの困難さを増大させます"
+recommendation: "依存性注入、クラスのインスタンス変数、または適切なスコープ管理を使用してください"
+enabled: true

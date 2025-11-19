@@ -1,0 +1,34 @@
+id: CFG044
+name: Deep Nesting
+category: cfg
+severity: medium
+description: Detects deeply nested control structures
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: DeepNestingDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "for i in range(10):\n    for j in range(10):\n        for k in range(10):\n\
+    \            for l in range(10):\n                pass"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG044
+metadata:
+  tags:
+  - cfg
+  - deep-nesting

@@ -1,0 +1,40 @@
+id: DFA014
+name: Deadlock Potential
+category: dfa
+severity: high
+description: Detects potential deadlock scenarios
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: DeadlockDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'lock1.acquire()
+
+    lock2.acquire()
+
+    lock1.release()
+
+    lock2.release()'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA014
+metadata:
+  tags:
+  - dfa
+  - deadlock-potential
+  cwe_id: CWE-833

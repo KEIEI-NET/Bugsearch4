@@ -1,0 +1,33 @@
+id: CFG052
+name: Nested Ternary
+category: cfg
+severity: low
+description: Detects nested ternary operations
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: NestedTernaryDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: x = a if b else (c if d else e)
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG052
+metadata:
+  tags:
+  - cfg
+  - nested-ternary

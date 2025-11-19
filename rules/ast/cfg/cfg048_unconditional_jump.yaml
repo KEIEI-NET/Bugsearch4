@@ -1,0 +1,33 @@
+id: CFG048
+name: Unconditional Jump
+category: cfg
+severity: low
+description: Detects unconditional jumps breaking flow
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: UnconditionalJumpDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "while True:\n    if condition:\n        break\n    continue"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG048
+metadata:
+  tags:
+  - cfg
+  - unconditional-jump

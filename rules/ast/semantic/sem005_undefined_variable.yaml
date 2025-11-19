@@ -1,0 +1,34 @@
+id: SEM005
+name: Undefined Variable
+category: semantic
+severity: high
+description: Detects undefined variable references
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: UndefinedVariableDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: print(undefined_var)
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM005
+metadata:
+  tags:
+  - semantic
+  - undefined-variable
+  cwe_id: CWE-457

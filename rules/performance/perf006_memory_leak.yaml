@@ -1,0 +1,16 @@
+id: PERF006
+name: Memory Leak
+description: 'メモリリークの可能性: 動的メモリ確保後のdelete/free忘れ、リソースの未解放'
+severity: critical
+language:
+- cpp
+- c
+- csharp
+- javascript
+- delphi
+- go
+pattern: \w+\s*\*\s*\w+\s*=\s*new\s+\w+(?!.*delete\s+\w+)
+message: 'Memory Leak: メモリリークの可能性: 動的メモリ確保後のdelete/free忘れ、リソースの未解放'
+recommendation: 'スマートポインタを使用: std::unique_ptr<T> ptr = std::make_unique<T>(); 必ずfree()を呼ぶ:
+  if (ptr) { free(ptr); ptr = NULL; }'
+enabled: true

@@ -1,0 +1,34 @@
+id: DFA054
+name: Interprocedural Taint
+category: dfa
+severity: high
+description: Detects taint flow across function boundaries
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: InterproceduralTaintDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: "def get_user_input():\n    return input()\nx = get_user_input()\neval(x)"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA054
+metadata:
+  tags:
+  - dfa
+  - interprocedural-taint
+  cwe_id: CWE-20

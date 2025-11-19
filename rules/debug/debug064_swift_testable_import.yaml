@@ -1,0 +1,10 @@
+id: DEBUG064
+name: "Swift @testable import"
+description: "@testable importが本番コードに残存している"
+severity: medium
+language:
+  - swift
+pattern: "@testable\\s+import\\s+"
+message: "Debug Statement: @testable importが検出されました"
+recommendation: "テストコードは本番コードから分離してください"
+enabled: true

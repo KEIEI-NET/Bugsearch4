@@ -1,0 +1,14 @@
+id: PERF012
+name: JavaScript/TypeScript Array N+1 Query
+description: 配列ループ内での個別クエリ実行（JavaScript/TypeScript）
+severity: critical
+language:
+  - javascript
+  - typescript
+pattern: '(\.forEach\(|for\s*\(.*of\s|\.map\()[\s\S]{0,150}\.(find|findOne|findById|findBy|where|query|execute)\('
+message: 'Array N+1 Query: 配列のループ内で個別にクエリを実行しています。'
+recommendation: |
+  - includeやjoinを使用して関連データを一括取得
+  - ループ前にすべてのIDを収集し、whereInで一括取得
+  - ORMのeager loadingを使用
+enabled: true

@@ -1,0 +1,39 @@
+id: DFA058
+name: Pointer Aliasing
+category: dfa
+severity: medium
+description: Detects pointer aliasing issues
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: PointerAliasingDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'int* p = &x;
+
+    int* q = &x;
+
+    *p = 1;
+
+    *q = 2;'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA058
+metadata:
+  tags:
+  - dfa
+  - pointer-aliasing

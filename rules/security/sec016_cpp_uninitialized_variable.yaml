@@ -1,0 +1,11 @@
+id: SEC016
+name: Uninitialized Variable (C/C++)
+description: 初期化されていない変数の使用
+severity: high
+language:
+  - c
+  - cpp
+pattern: (int|float|double|char|long|short)\s+\w+\s*;(?!\s*\w+\s*=)
+message: "Uninitialized Variable: 初期化されていない変数は不定値を持ち、予期しない動作の原因となります"
+recommendation: "変数を宣言時に初期化してください（例: int x = 0;）"
+enabled: true

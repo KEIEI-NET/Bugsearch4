@@ -1,0 +1,36 @@
+id: DFA004
+name: Double Free
+category: dfa
+severity: critical
+description: Detects double free vulnerabilities
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: DoubleFreeDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'free(ptr);
+
+    free(ptr);'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA004
+metadata:
+  tags:
+  - dfa
+  - double-free
+  cwe_id: CWE-415

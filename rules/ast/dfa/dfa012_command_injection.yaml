@@ -1,0 +1,36 @@
+id: DFA012
+name: Command Injection
+category: dfa
+severity: critical
+description: Detects command injection vulnerabilities
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: CommandInjectionFlowDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: 'cmd = request.get("cmd")
+
+    os.system(cmd)'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA012
+metadata:
+  tags:
+  - dfa
+  - command-injection
+  cwe_id: CWE-78

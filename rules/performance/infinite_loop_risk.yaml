@@ -1,0 +1,9 @@
+id: "PERF002"
+name: "Infinite Loop Risk"
+description: "Detects while(true) or similar patterns without clear exit conditions that may cause infinite loops"
+severity: "medium"
+language: ["python", "javascript", "java", "csharp"]
+pattern: 'while\s+True\s*:|while\s*\(\s*true\s*\)|while\s*\(\s*1\s*\)|for\s*\(\s*;\s*;\s*\)|loop\s*\{'
+message: "Infinite loop pattern detected without clear exit condition. This can cause application hangs if break/return conditions are missing."
+recommendation: "Add clear exit conditions using break statements or refactor to use a condition-based loop. Ensure that the loop can terminate under expected conditions."
+enabled: true

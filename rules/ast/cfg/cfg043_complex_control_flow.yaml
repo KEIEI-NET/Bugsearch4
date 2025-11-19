@@ -1,0 +1,34 @@
+id: CFG043
+name: Complex Control Flow
+category: cfg
+severity: medium
+description: Detects overly complex control flow patterns
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: ComplexControlFlowDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "def foo():\n    if a:\n        if b:\n            if c:\n               \
+    \ if d:\n                    pass"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG043
+metadata:
+  tags:
+  - cfg
+  - complex-control-flow

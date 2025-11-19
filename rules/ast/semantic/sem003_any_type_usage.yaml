@@ -1,0 +1,33 @@
+id: SEM003
+name: Any Type Usage
+category: semantic
+severity: low
+description: Detects usage of 'any' type (TypeScript)
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: AnyTypeUsageDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: 'let x: any = 123'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM003
+metadata:
+  tags:
+  - semantic
+  - any-type-usage

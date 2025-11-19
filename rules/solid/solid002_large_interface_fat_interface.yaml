@@ -1,0 +1,14 @@
+id: SOLID002
+name: Large Interface (Fat Interface)
+description: 'インターフェース分離原則（ISP）違反: 10メソッド以上の巨大インターフェースはクライアントに不要な依存を強制する'
+severity: medium
+language:
+- csharp
+- java
+- javascript
+- go
+- php
+pattern: interface\s+I\w+[^{]*\{[^}]*\w+\s+\w+\s*\([^}]*\w+\s+\w+\s*\([^}]*\w+\s+\w+\s*\([^}]*\w+\s+\w+\s*\([^}]*\w+\s+\w+\s*\([^}]*\w+\s+\w+\s*\([^}]*\w+\s+\w+\s*\([^}]*\w+\s+\w+\s*\([^}]*\w+\s+\w+\s*\([^}]*\w+\s+\w+\s*\(
+message: 'Large Interface (Fat Interface): インターフェース分離原則（ISP）違反: 10メソッド以上の巨大インターフェースはクライアントに不要な依存を強制する'
+recommendation: 'インターフェースを責務ごとに分割 Role Interfaces: クライアントの役割ごとにインターフェースを定義'
+enabled: true

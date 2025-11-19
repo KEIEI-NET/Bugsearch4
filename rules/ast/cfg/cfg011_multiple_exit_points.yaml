@@ -1,0 +1,33 @@
+id: CFG011
+name: Multiple Exit Points
+category: cfg
+severity: low
+description: Detects functions with multiple return statements
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: MultipleExitPointsDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "def foo(x):\n    if x > 0:\n        return 1\n    return -1"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG011
+metadata:
+  tags:
+  - cfg
+  - multiple-exit-points

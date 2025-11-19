@@ -1,0 +1,10 @@
+id: PERF010
+name: Main Thread Blocking (Swift)
+description: メインスレッドで重い処理を実行している可能性
+severity: high
+language:
+  - swift
+pattern: DispatchQueue\.main\.(sync|async)\s*\{[^}]*(for\s+.*in|while|\.wait\(|sleep\(|Thread\.sleep)
+message: "Main Thread Blocking: メインスレッドで重い処理を実行するとUIがフリーズします"
+recommendation: "DispatchQueue.global() または async/await を使用してバックグラウンドスレッドで実行してください"
+enabled: true

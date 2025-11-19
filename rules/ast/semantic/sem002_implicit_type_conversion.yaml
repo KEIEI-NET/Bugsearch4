@@ -1,0 +1,34 @@
+id: SEM002
+name: Implicit Type Conversion
+category: semantic
+severity: medium
+description: Detects implicit type conversions
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: ImplicitConversionDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: 'x: str = 123  # implicit conversion'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM002
+metadata:
+  tags:
+  - semantic
+  - implicit-type-conversion
+  cwe_id: CWE-704

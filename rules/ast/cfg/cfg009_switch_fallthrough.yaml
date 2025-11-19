@@ -1,0 +1,35 @@
+id: CFG009
+name: Switch Fallthrough
+category: cfg
+severity: medium
+description: Detects unintentional switch case fallthrough
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: SwitchFallthroughDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "switch(x) {\n    case 1:\n        print(1);\n    case 2:\n        print(2);\n\
+    }"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG009
+metadata:
+  tags:
+  - cfg
+  - switch-fallthrough
+  cwe_id: CWE-484

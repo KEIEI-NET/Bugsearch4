@@ -1,0 +1,9 @@
+id: "SEC009"
+name: "Insecure Random"
+description: "Detects use of insecure random number generators for security-sensitive operations"
+severity: "medium"
+language: ["python", "javascript", "typescript"]
+pattern: '\brandom\.(random|randint|choice|randrange)\s*\(|Math\.random\s*\('
+message: "The random module/Math.random() is not cryptographically secure and should not be used for security purposes"
+recommendation: "Use secrets module in Python (secrets.token_bytes(), secrets.token_hex()) or crypto.getRandomValues() in JavaScript for security-sensitive operations"
+enabled: true

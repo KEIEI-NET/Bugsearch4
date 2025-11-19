@@ -1,0 +1,9 @@
+id: "QUAL002"
+name: "Code Duplication"
+description: "Detects duplicated code blocks that should be refactored"
+severity: "low"
+language: ["python", "javascript"]
+pattern: '(def\s+\w+.*?:\s*.*?return\s+.*?)\s+(def\s+\w+.*?:\s*.*?return\s+\1)|(function\s+\w+.*?\{.*?return\s+.*?\}\s+function\s+\w+.*?\{.*?return\s+.*?\})'
+message: "Potential code duplication detected. Duplicated code increases maintenance burden and risk of inconsistent changes."
+recommendation: "Extract common code into a shared function or utility. Use inheritance or composition to share functionality. Consider using decorators or higher-order functions for common patterns."
+enabled: true

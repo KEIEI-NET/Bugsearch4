@@ -1,0 +1,9 @@
+id: "SEC001"
+name: "SQL Injection (Detailed)"
+description: "Detects SQL injection vulnerabilities from string concatenation, f-strings, or format() in SQL queries"
+severity: "critical"
+language: ["python"]
+pattern: '[''"].*?(SELECT|INSERT|UPDATE|DELETE).*?[''"].*?[+]|[''"].*?(SELECT|INSERT|UPDATE|DELETE).*?[''"]\.format\(|f[''"].*?(SELECT|INSERT|UPDATE|DELETE).*?\{|(execute|executemany)\s*\([^)]*[+%]\s*[''"]'
+message: "SQL query construction using string concatenation, f-strings, or format() can lead to SQL injection vulnerabilities"
+recommendation: "Use parameterized queries with placeholders (?,%s) instead of string concatenation. Example: cursor.execute('SELECT * FROM users WHERE id = ?', (user_id,))"
+enabled: true

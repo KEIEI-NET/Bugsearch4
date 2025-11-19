@@ -1,0 +1,15 @@
+id: DB003
+name: Excessive JOIN Operations
+description: 3つ以上のJOINによるクエリパフォーマンスの低下
+severity: high
+language:
+- csharp
+- java
+- php
+- javascript
+- python
+- go
+pattern: JOIN\s+[\w\.]+\s+ON\s+[^J]+JOIN\s+[\w\.]+\s+ON\s+[^J]+JOIN
+message: 'Excessive JOIN Operations: 3つ以上のJOINによるクエリパフォーマンスの低下'
+recommendation: クエリを分割して、複数の単純なクエリに分ける マテリアライズドビューを作成してJOINを事前計算
+enabled: true

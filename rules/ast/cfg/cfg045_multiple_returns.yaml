@@ -1,0 +1,34 @@
+id: CFG045
+name: Multiple Returns
+category: cfg
+severity: low
+description: Detects functions with excessive return statements
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: MultipleReturnsDetector
+  module: app.analyzers.cfg_rules
+  method: detect
+  requires_cfg: true
+  requires_dfa: false
+test_cases:
+- code: "def foo(x):\n    if x == 1: return 1\n    if x == 2: return 2\n    if x ==\
+    \ 3: return 3\n    return 0"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - CFG045
+metadata:
+  tags:
+  - cfg
+  - multiple-returns

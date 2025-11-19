@@ -1,0 +1,9 @@
+id: "PERF003"
+name: "Memory Leak Possibility"
+description: "Detects opened files, connections, or resources that may not be properly closed"
+severity: "high"
+language: ["python", "javascript"]
+pattern: '(?<!with\s)open\s*\((?!.*\.close\(\))|(?<!with\s)connect\s*\((?!.*\.close\(\))|new\s+(File|Connection|Stream)\s*\((?!.*\.close\(\))|fs\.open\s*\((?!.*\.close\(\))'
+message: "File or connection opened without proper cleanup. This can lead to resource leaks and memory issues."
+recommendation: "Use context managers (with statement in Python) or try-finally blocks to ensure resources are properly closed. For JavaScript: Use try-finally or modern APIs with automatic cleanup."
+enabled: true

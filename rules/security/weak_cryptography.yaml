@@ -1,0 +1,9 @@
+id: "SEC005"
+name: "Weak Cryptography"
+description: "Detects use of weak or broken cryptographic algorithms like MD5, SHA1"
+severity: "high"
+language: ["python", "javascript", "typescript", "java", "csharp"]
+pattern: '\b(md5|sha1|MD5|SHA1|DES|RC4)\s*\(|hashlib\.(md5|sha1)\(|crypto\.createHash\s*\(\s*[''](md5|sha1)['']'
+message: "Use of weak cryptographic algorithms (MD5, SHA1, DES, RC4) is insecure"
+recommendation: "Use modern cryptographic algorithms: SHA-256, SHA-3, or bcrypt for passwords. Example: hashlib.sha256() or bcrypt.hashpw()"
+enabled: true

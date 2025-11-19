@@ -1,0 +1,15 @@
+id: "DB005"
+name: "PostgreSQL Performance Anti-Pattern"
+description: "Detects common PostgreSQL anti-patterns that can harm performance"
+severity: "high"
+language:
+- python
+- javascript
+- java
+- csharp
+- php
+- go
+pattern: 'SELECT\s+DISTINCT|OFFSET\s+\d{4,}|LIKE\s+[''"]%.*%[''"| ]'
+message: "PostgreSQL Performance Anti-Pattern: Common anti-patterns detected that can harm database performance"
+recommendation: "Avoid DISTINCT when possible, use efficient pagination with cursors instead of large OFFSETs, and optimize LIKE queries with proper indexes or full-text search"
+enabled: true

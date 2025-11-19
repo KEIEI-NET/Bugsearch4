@@ -1,0 +1,33 @@
+id: SEM008
+name: API Misuse
+category: semantic
+severity: high
+description: Detects incorrect API usage patterns
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: ApiMisuseDetector
+  module: app.analyzers.semantic_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: false
+test_cases:
+- code: 'list.sort()  # should be list.sort(key=...)'
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - SEM008
+metadata:
+  tags:
+  - semantic
+  - api-misuse

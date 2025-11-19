@@ -1,0 +1,15 @@
+id: PERF011
+name: JavaScript/TypeScript N+1 API Call Problem
+description: ループ内でのHTTP/APIコール実行によるパフォーマンス問題（JavaScript/TypeScript）
+severity: critical
+language:
+  - javascript
+  - typescript
+pattern: '(\.forEach\(|for\s*\(.*of\s|for\s*\(.*in\s|while\s*\(|\.map\(|\.filter\(|ngFor)[^\}]{0,300}(http\.|fetch\(|ajax\(|\.get\(|\.post\(|\.put\(|\.delete\(|\.patch\()'
+message: 'N+1 API Call Problem: ループ内でHTTP/APIコールを実行しています。パフォーマンスが劣化します。'
+recommendation: |
+  - すべてのIDをまとめて一度のAPIコールで取得
+  - GraphQLのDataLoaderパターンを使用
+  - バックエンドでバッチAPIエンドポイントを実装
+  - Promise.allを使用して並列実行（ただし、サーバー負荷に注意）
+enabled: true

@@ -1,0 +1,11 @@
+id: QUAL012
+name: C/C++ Extern Global Variable
+description: C/C++ externキーワードによるグローバル変数宣言を検出
+severity: medium
+language:
+  - c
+  - cpp
+pattern: ^\s*extern\s+(int|float|double|char|long|short|void|struct|class|bool)\s+\w+
+message: "Extern Global Variable: externによるグローバル変数は、名前空間の汚染とテストの困難さを引き起こします"
+recommendation: "シングルトンパターン、依存性注入、または適切なスコープ管理を使用してください"
+enabled: true

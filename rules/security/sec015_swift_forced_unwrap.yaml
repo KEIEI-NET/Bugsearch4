@@ -1,0 +1,10 @@
+id: SEC015
+name: Forced Unwrapping (Swift)
+description: オプショナル型の強制アンラップ（!）の過度な使用
+severity: high
+language:
+  - swift
+pattern: \w+!\s*\.|\w+!\s*\[|\w+!\s*\(|as!\s+\w+
+message: "Forced Unwrapping: オプショナル型の強制アンラップは実行時クラッシュのリスクがあります"
+recommendation: "if let, guard let, またはnil合体演算子(??)を使用して安全にアンラップしてください"
+enabled: true

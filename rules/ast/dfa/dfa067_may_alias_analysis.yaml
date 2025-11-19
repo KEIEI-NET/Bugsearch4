@@ -1,0 +1,33 @@
+id: DFA067
+name: May Alias Analysis
+category: dfa
+severity: low
+description: Determines may-alias relationships
+languages:
+- python
+- javascript
+- typescript
+- java
+- c
+- cpp
+- go
+- swift
+- csharp
+- php
+ast_based: true
+implementation:
+  detector_class: MayAliasAnalysisDetector
+  module: app.analyzers.dfa_rules
+  method: detect
+  requires_cfg: false
+  requires_dfa: true
+test_cases:
+- code: "if cond:\n    p = &x\nelse:\n    p = &y\n# p may alias x or y"
+  language: python
+  expected_issues: 1
+  expected_rule_ids:
+  - DFA067
+metadata:
+  tags:
+  - dfa
+  - may-alias-analysis

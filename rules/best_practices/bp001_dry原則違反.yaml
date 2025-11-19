@@ -1,0 +1,50 @@
+id: BP001
+name: DRY原則違反
+description: 'DRY原則（Don''t Repeat Yourself）違反を検出します。
+
+  コードの重複は保守性を低下させ、バグの温床となります。
+
+
+  検出対象:
+
+  - 重複した関数/メソッド定義
+
+  - 繰り返される同一ロジック
+
+  - マジックナンバーの重複使用
+
+  - 同じ文字列リテラルの繰り返し
+
+  - コピー＆ペーストされたコードブロック
+
+  '
+severity: medium
+language:
+- csharp
+- java
+- javascript
+- python
+- php
+- go
+- cpp
+pattern: (public|private|protected|internal)\s+(static\s+)?[\w<>]+\s+(\w+)\s*\([^)]*\)\s*\{[^}]{50,}\}\s*[\s\S]{0,500}\1\s+(?:static\s+)?[\w<>]+\s+\3\s*\(
+message: 'DRY原則違反: DRY原則（Don''t Repeat Yourself）違反を検出します。
+
+  コードの重複は保守性を低下させ、バグの温床となります。
+
+
+  検出対象:
+
+  - 重複した関数/メソッド定義
+
+  - 繰り返される同一ロジック
+
+  - マジックナンバーの重複使用
+
+  - 同じ文字列リテラルの繰り返し
+
+  - コピー＆ペーストされたコードブロック
+
+  '
+recommendation: The Pragmatic Programmer - DRY原則
+enabled: true

@@ -1,0 +1,9 @@
+id: "SEC004"
+name: "Hardcoded API Key"
+description: "Detects hardcoded API keys, secrets, or tokens in source code"
+severity: "critical"
+language: ["python", "javascript", "typescript", "java", "csharp"]
+pattern: '(api[_-]?key|api[_-]?secret|access[_-]?token|secret[_-]?key|private[_-]?key)\s*=\s*[''"][A-Za-z0-9_\-]{16,}[''"]'
+message: "Hardcoded API keys or secrets in source code can be exposed in version control"
+recommendation: "Use environment variables or secure credential management. Example: api_key = os.getenv('API_KEY') or use AWS Secrets Manager, Azure Key Vault, etc."
+enabled: true
